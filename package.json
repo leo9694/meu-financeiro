@@ -1,0 +1,61 @@
+{
+  "name": "meu-financeiro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"tsx watch server/index.ts\" \"vite --host 127.0.0.1\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "node --import tsx server/index.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:migrate": "node --import tsx server/maintenance.ts migrate",
+    "backup": "node --import tsx server/maintenance.ts backup",
+    "restore": "node --import tsx server/maintenance.ts restore"
+  },
+  "engines": {
+    "node": ">=24.11"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11",
+    "@fastify/helmet": "^13",
+    "@fastify/multipart": "^9",
+    "@fastify/rate-limit": "^10",
+    "@fastify/static": "^11.0.0",
+    "@node-rs/argon2": "^2",
+    "@radix-ui/react-slot": "^1",
+    "class-variance-authority": "^0.7",
+    "clsx": "^2",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^17",
+    "drizzle-orm": "^0.45",
+    "fastify": "^5",
+    "lucide-react": "^0.577",
+    "openai": "^6",
+    "pdfjs-dist": "^6.5.438",
+    "pdfkit": "^0.17",
+    "react": "^19",
+    "react-dom": "^19",
+    "recharts": "^3",
+    "tailwind-merge": "^3",
+    "tsx": "^4",
+    "web-push": "^3",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1",
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^24",
+    "@types/pdfkit": "^0.17",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/web-push": "^3",
+    "@vitejs/plugin-react": "^5",
+    "concurrently": "^9",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "^7",
+    "vite-plugin-pwa": "^1",
+    "vitest": "^4"
+  }
+}

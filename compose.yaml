@@ -1,0 +1,21 @@
+services:
+  finance:
+    build: .
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3001"
+      DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - finance-data:/app/data
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(x=>process.exit(x.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  finance-data:
